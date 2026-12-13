@@ -1,0 +1,29 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: {{ .Release.Name }}-python-counter
+  labels:
+    app: {{ .Release.Name }}-python-counter
+    service: python-counter
+spec:
+  containers:
+  - name: python-counter
+    image: {{ .Values.global.registry }}/python-counter:{{ .Values.python_counter.tag }}
+    ports:
+    - containerPort: 5000
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Release.Name }}-python-counter
+spec:
+  selector:
+    app: {{ .Release.Name }}-python-counter
+    service: python-counter
+  ports:
+    - protocol: TCP
+      port: 5000
+      targetPort: 5000
+  type: NodePort
+
