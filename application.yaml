@@ -1,0 +1,15 @@
+project: default
+source:
+  repoURL: http://192.168.56.12:3000/vagrant/python-counter-infra.git
+  path: charts/python-counter
+  targetRevision: HEAD
+destination:
+  server: https://kubernetes.default.svc
+  namespace: counter
+syncPolicy:
+  automated:
+    prune: false
+    selfHeal: true
+    enabled: true
+  syncOptions:
+    - CreateNamespace=true
